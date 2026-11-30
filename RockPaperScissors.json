@@ -1,0 +1,12 @@
+{
+  "id": "RockPaperScissors",
+  "name": "Rock Paper Scissors",
+  "author": "jclark",
+  "description": "Multiplayer: when players pick the same treasure relic, they choose their own rock, paper or scissors.",
+  "version": "0.1.0",
+  "min_game_version": "0.114.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [],
+  "affects_gameplay": true
+}
