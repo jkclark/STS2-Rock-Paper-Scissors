@@ -13,9 +13,10 @@ rock paper scissors for them with no input. With this mod, **the players choose 
   the seconds left shown at its end. If you don't choose in time, a move is picked at random for
   you. Players not in the fight see who's choosing and the countdown.
 - Once everyone has chosen, the hands throw the chosen moves with the vanilla animation.
-- **Ties:** the fighters go again with less time: **5 seconds**, then **4**, then **3**. After
+- **Ties:** each round starts with **10 seconds** to choose; after a tie the fighters go again
+  with less time: **7 seconds**, then **5**. After
   **3 ties in a row**, the rest of the fight is decided at random, as in vanilla. A round that
-  knocks someone out resets the countdown to 5 seconds.
+  knocks someone out resets the countdown to 10 seconds.
 - **Three or more players** in a fight follow the vanilla rules: a round is a tie unless exactly
   two different moves are thrown; then everyone who threw the losing move is out, and the rest
   keep going until one is left.

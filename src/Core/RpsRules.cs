@@ -18,14 +18,16 @@ public static class RpsRules
 	/// </summary>
 	public const float HostGraceSeconds = 3f;
 
-	/// <summary>Seconds to choose a move after <paramref name="consecutiveTies"/> ties in a row: 5, 4, 3.</summary>
+	private static readonly int[] SecondsPerRound = { 10, 7, 5 };
+
+	/// <summary>Seconds to choose a move after <paramref name="consecutiveTies"/> ties in a row: 10, 7, 5.</summary>
 	public static int SecondsToChoose(int consecutiveTies)
 	{
 		if (consecutiveTies < 0 || consecutiveTies >= MaxManualTies)
 		{
 			throw new ArgumentOutOfRangeException(nameof(consecutiveTies), consecutiveTies, "Rounds after the last manual tie are random.");
 		}
-		return 5 - consecutiveTies;
+		return SecondsPerRound[consecutiveTies];
 	}
 
 	/// <summary>

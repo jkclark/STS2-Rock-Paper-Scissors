@@ -102,11 +102,11 @@ public static class RulesTests
 			Assert.Equal(null, RpsRules.LosingMove(new[] { Rock, Paper, Scissors }), "all three");
 			Assert.Equal(Scissors, RpsRules.LosingMove(new[] { Rock, Scissors, Rock }), "two distinct");
 		});
-		Program.Test("rules: 5, 4, 3 seconds, then random", delegate
+		Program.Test("rules: 10, 7, 5 seconds, then random", delegate
 		{
-			Assert.Equal(5, RpsRules.SecondsToChoose(0), "first");
-			Assert.Equal(4, RpsRules.SecondsToChoose(1), "after one tie");
-			Assert.Equal(3, RpsRules.SecondsToChoose(2), "after two ties");
+			Assert.Equal(10, RpsRules.SecondsToChoose(0), "first");
+			Assert.Equal(7, RpsRules.SecondsToChoose(1), "after one tie");
+			Assert.Equal(5, RpsRules.SecondsToChoose(2), "after two ties");
 			Assert.Throws<ArgumentOutOfRangeException>(() => RpsRules.SecondsToChoose(3), "after three ties");
 		});
 	}
@@ -355,7 +355,7 @@ public static class SessionTests
 				lobby[1000].Submit(0, rounds[i][1]);
 				lobby.DeliverAll();
 			}
-			Assert.Equal("5,4,3", string.Join(",", seconds), "seconds per round");
+			Assert.Equal("10,7,5", string.Join(",", seconds), "seconds per round");
 			lobby.AssertAgree();
 			Assert.Equal(1UL, fight.State.Winner, "scissors beats paper");
 		});
@@ -396,7 +396,7 @@ public static class SessionTests
 			Assert.True(!lobby.Host.Session.LocalPlayerChoosesIn(fight, fight.State.NextRound), "host doesn't choose");
 			Assert.True(!lobby.Host.Submit(0, Rock), "host move refused");
 		});
-		Program.Test("session: three players, one knocked out, the other two play on from 5 seconds", delegate
+		Program.Test("session: three players, one knocked out, the other two play on from 10 seconds", delegate
 		{
 			SimLobby lobby = new SimLobby(6, 1000, 2000);
 			foreach (SimLobby.Peer peer in lobby.Peers)
@@ -414,7 +414,7 @@ public static class SessionTests
 			lobby[2000].Submit(1, Scissors);
 			lobby.DeliverAll();
 			Assert.True(!hostFight.State.IsAlive(2000), "scissors out");
-			Assert.Equal(5, RpsRules.SecondsToChoose(hostFight.State.ConsecutiveTies), "timer back to 5");
+			Assert.Equal(10, RpsRules.SecondsToChoose(hostFight.State.ConsecutiveTies), "timer back to 10");
 			Assert.True(!lobby[2000].Submit(1, Rock), "knocked-out player can't choose");
 			Assert.True(!lobby[2000].Session!.LocalPlayerChoosesIn(lobby[2000].Session!.Fights[0], hostFight.State.NextRound), "knocked-out player isn't asked");
 			lobby.Host.Submit(1, Paper);
